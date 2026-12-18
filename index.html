@@ -1,46 +1,438 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ms">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>AI Smart Tutor — Pembelajaran AI Darjah 5–6</title>
-<meta name="description" content="AI Smart Tutor — aplikasi pembelajaran pintar dwibahasa (BM & English) untuk murid Darjah 5–6." />
+<title>AI Smart Tutor â€” Cikgu AI untuk Darjah 5â€“6</title>
+<meta name="description" content="AI Smart Tutor â€” aplikasi pembelajaran pintar DWIBAHASA (BM & English) untuk murid Darjah 5â€“6. Soalan DWIBAHASA, latihan adaptif, Cikgu AI bersuara dan laporan ibu bapa." />
+<meta name="theme-color" content="#070b18" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%236d5cff'/%3E%3Cstop offset='1' stop-color='%2300e0c6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='30' r='13' fill='%23fff' fill-opacity='.92'/%3E%3Crect x='18' y='44' width='28' height='6' rx='3' fill='%23fff' fill-opacity='.7'/%3E%3C/svg%3E" />
 <style>
-  :root { --bg:#0b1f3a; --card:#122a4d; --accent:#f5b301; --text:#eef4ff; --muted:#9fb3d1; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:linear-gradient(160deg,#081729,#0b1f3a 50%,#10294b); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
-  main { flex:1; max-width:860px; margin:0 auto; padding:64px 20px 40px; text-align:center; }
-  .badge { display:inline-block; padding:6px 14px; border-radius:999px; background:rgba(245,179,1,.15); color:var(--accent); font-size:13px; font-weight:700; letter-spacing:.04em; margin-bottom:18px; }
-  h1 { font-size:clamp(30px,5vw,48px); margin:0 0 12px; line-height:1.1; }
-  p.lead { color:var(--muted); font-size:18px; line-height:1.6; max-width:620px; margin:0 auto 30px; }
-  .cta { display:inline-flex; gap:10px; flex-wrap:wrap; justify-content:center; }
-  a.btn { text-decoration:none; padding:14px 26px; border-radius:12px; font-weight:700; font-size:16px; transition:transform .15s ease; display:inline-block; }
-  a.btn:hover { transform:translateY(-2px); }
-  a.primary { background:var(--accent); color:#0b1f3a; }
-  a.ghost { border:1px solid rgba(255,255,255,.25); color:var(--text); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:52px; text-align:left; }
-  .card { background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:20px; }
-  .card h3 { margin:0 0 8px; font-size:16px; }
-  .card p { margin:0; color:var(--muted); font-size:14px; line-height:1.55; }
-  footer { text-align:center; padding:26px 20px; color:var(--muted); font-size:13px; border-top:1px solid rgba(255,255,255,.08); }
+  :root{
+    --bg:#070b18;
+    --bg-2:#0b1024;
+    --ink:#eef2ff;
+    --muted:#8b97b8;
+    --line:rgba(255,255,255,.09);
+    --glass:rgba(255,255,255,.04);
+    --v:#6d5cff;
+    --c:#00e0c6;
+    --p:#ff5c9d;
+    --y:#ffc24d;
+    --r:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Inter",sans-serif;
+    background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(900px 600px at 12% -10%, rgba(109,92,255,.30), transparent 60%),
+      radial-gradient(800px 520px at 92% 8%, rgba(0,224,198,.18), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(255,92,157,.16), transparent 60%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse at 50% 20%, #000 20%, transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 20%, #000 20%, transparent 75%);
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(7,11,24,.65);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px}
+  .brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--v),var(--c));display:grid;place-items:center;box-shadow:0 0 24px rgba(109,92,255,.45)}
+  .brand-mark svg{width:19px;height:19px}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted);font-weight:500}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{padding:10px 18px;border-radius:12px;background:var(--ink);color:#070b18;font-weight:700;font-size:14px;transition:transform .2s}
+  .nav-cta:hover{transform:translateY(-2px)}
+  @media(max-width:820px){.nav-links{display:none}}
+
+  /* HERO */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:74px 0 60px}
+  @media(max-width:960px){.hero{grid-template-columns:1fr;padding:48px 0 30px;text-align:center}}
+  .hero h1{font-size:clamp(38px,5.6vw,68px);line-height:.98;letter-spacing:-.045em;font-weight:850;margin:22px 0 20px}
+  .grad{background:linear-gradient(100deg,#a79bff 0%,#6d5cff 30%,#00e0c6 70%,#8af7ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:clamp(15px,1.5vw,18px);line-height:1.65;color:var(--muted);max-width:540px;margin-bottom:32px}
+  @media(max-width:960px){.hero p.lead{margin-inline:auto}}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  @media(max-width:960px){.cta{justify-content:center}}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:14px;font-weight:750;font-size:15px;transition:transform .2s,box-shadow .2s;border:1px solid transparent}
+  .btn-primary{background:linear-gradient(120deg,var(--v),#8b6dff 45%,var(--c));color:#fff;box-shadow:0 10px 34px rgba(109,92,255,.4)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 42px rgba(109,92,255,.55)}
+  .btn-ghost{border-color:var(--line);background:var(--glass);color:var(--ink)}
+  .btn-ghost:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.25)}
+  .stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap}
+  @media(max-width:960px){.stats{justify-content:center}}
+  .stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em}
+  .stat span{font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+
+  /* AVATAR */
+  .stage{position:relative;display:grid;place-items:center;min-height:440px;perspective:900px}
+  .orb-wrap{position:relative;transition:transform .25s ease-out;transform-style:preserve-3d}
+  .halo{position:absolute;inset:-70px;border-radius:50%;background:radial-gradient(circle,rgba(109,92,255,.45),rgba(0,224,198,.16) 45%,transparent 70%);filter:blur(22px);animation:pulse 5s ease-in-out infinite}
+  .ring{position:absolute;inset:-46px;border-radius:50%;border:1.5px dashed rgba(167,155,255,.28);animation:spin 28s linear infinite}
+  .ring.r2{inset:-84px;border-style:solid;border-color:rgba(0,224,198,.13);animation-duration:44s;animation-direction:reverse}
+  .ring-dot{position:absolute;top:-3px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c);transform:translateX(-50%)}
+  .avatar{position:relative;width:270px;height:300px}
+  .avatar-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 50px rgba(0,0,0,.55))}
+  .eye{transform-origin:center;animation:blink 5.2s infinite}
+  .eye.e2{animation-delay:.05s}
+  @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%,98%{transform:scaleY(.08)}}
+  .mouth{animation:talk 3.4s ease-in-out infinite}
+  @keyframes talk{0%,100%{transform:scaleY(.75)}30%{transform:scaleY(1.25)}55%{transform:scaleY(.85)}80%{transform:scaleY(1.1)}}
+  .bob{animation:bob 6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes pulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .spark{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 14px var(--y);animation:floaty 5s ease-in-out infinite}
+  .spark.s2{background:var(--p);box-shadow:0 0 14px var(--p);animation-delay:1.2s}
+  .spark.s3{background:var(--c);box-shadow:0 0 14px var(--c);animation-delay:2.3s}
+  @keyframes floaty{0%,100%{transform:translate(0,0);opacity:.9}50%{transform:translate(14px,-18px);opacity:.45}}
+  .chip{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:rgba(13,18,38,.82);border:1px solid var(--line);backdrop-filter:blur(12px);font-size:12.5px;font-weight:650;white-space:nowrap;box-shadow:0 12px 32px rgba(0,0,0,.35);animation:bob 7s ease-in-out infinite}
+  .chip small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+  .chip .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:14px}
+  .chip-1{top:8%;left:-4%;animation-delay:.4s}
+  .chip-2{bottom:16%;right:-6%;animation-delay:1.6s}
+  .chip-3{top:44%;right:-12%;animation-delay:2.6s}
+  @media(max-width:960px){
+    .chip-1{left:-2%}.chip-2{right:-2%}.chip-3{right:-4%}
+  }
+  @media(max-width:520px){
+    .avatar{width:210px;height:236px}.chip{display:none}.stage{min-height:330px}
+  }
+
+  /* MARQUEE */
+  .marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;margin:10px 0 0;background:rgba(255,255,255,.015)}
+  .marquee-track{display:flex;gap:44px;width:max-content;animation:slide 30s linear infinite;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .marquee-track span{display:inline-flex;align-items:center;gap:10px}
+  .marquee-track i{width:5px;height:5px;border-radius:50%;background:var(--v);display:inline-block}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* SECTION */
+  section{padding:86px 0}
+  .sec-head{max-width:620px;margin-bottom:46px}
+  .sec-head .pill{margin-bottom:16px}
+  .sec-head h2{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.035em;line-height:1.08;font-weight:800}
+  .sec-head p{color:var(--muted);margin-top:14px;line-height:1.65;font-size:15.5px}
+
+  /* BENTO */
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .card{position:relative;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));padding:26px;overflow:hidden;transition:transform .25s,border-color .25s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2)}
+  .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px 160px at 20% 0%,rgba(109,92,255,.16),transparent 70%);opacity:0;transition:opacity .3s}
+  .card:hover::after{opacity:1}
+  .card .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;border:1px solid rgba(255,255,255,.12)}
+  .card h3{font-size:17px;letter-spacing:-.02em;margin-bottom:8px;font-weight:750}
+  .card p{font-size:13.8px;line-height:1.6;color:var(--muted)}
+  .span-4{grid-column:span 4}.span-2{grid-column:span 2}.span-3{grid-column:span 3}
+  @media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.span-4,.span-2,.span-3{grid-column:span 2}.span-4{grid-column:span 2}}
+  @media(max-width:560px){.bento{grid-template-columns:1fr}.span-4,.span-2,.span-3{grid-column:span 1}}
+
+  /* DEMO BILINGUAL */
+  .demo{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+  @media(max-width:820px){.demo{grid-template-columns:1fr}}
+  .q-pane{padding:26px}
+  .q-pane+.q-pane{border-left:1px solid var(--line)}
+  @media(max-width:820px){.q-pane+.q-pane{border-left:none;border-top:1px solid var(--line)}}
+  .q-label{font-size:11px;font-weight:750;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .q-label b{width:8px;height:8px;border-radius:2px;background:var(--v)}
+  .q-pane.en .q-label b{background:var(--c)}
+  .q-text{font-size:17px;line-height:1.55;font-weight:650;margin-bottom:18px}
+  .q-pane.en .q-text{font-style:italic;color:#cfd8f5}
+  .opt{padding:11px 14px;border-radius:12px;border:1px solid var(--line);margin-bottom:9px;font-size:14px;background:rgba(255,255,255,.025)}
+  .opt.ok{border-color:rgba(0,224,198,.45);background:rgba(0,224,198,.08);color:#9ff7ec}
+  .opt small{display:block;font-style:italic;color:var(--muted);margin-top:2px}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+  .step{position:relative;padding:28px 24px;border-radius:var(--r);border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .step::before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;top:18px;right:22px;font-size:38px;font-weight:850;letter-spacing:-.05em;color:rgba(255,255,255,.07)}
+  .step h3{font-size:16.5px;margin:34px 0 8px;font-weight:750}
+  .step p{font-size:13.8px;line-height:1.6;color:var(--muted)}
+
+  /* CTA BAND */
+  .band{position:relative;border-radius:32px;padding:64px 34px;text-align:center;overflow:hidden;border:1px solid rgba(255,255,255,.13);background:radial-gradient(700px 300px at 50% 0%,rgba(109,92,255,.35),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+  .band h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em;font-weight:850;line-height:1.05;margin-bottom:14px}
+  .band p{color:var(--muted);max-width:520px;margin:0 auto 28px;line-height:1.65}
+  .band .cta{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.8,.3,1),transform .7s cubic-bezier(.22,.8,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<main>
-  <span class="badge">PROJEK PENDIDIKAN · DARJAH 5–6</span>
-  <h1>AI&nbsp;Smart&nbsp;Tutor</h1>
-  <p class="lead">Aplikasi pembelajaran pintar dwibahasa (Bahasa Malaysia &amp; English) untuk murid Darjah 5–6 — latihan, peperiksaan, AI Tutor dan laporan kemajuan ibu bapa.</p>
-  <div class="cta">
-    <a class="btn primary" href="https://ai-smart-tutor.ai-smart-tutor-dryrun.workers.dev">Buka Aplikasi</a>
-    <a class="btn ghost" href="https://github.com/miemobil/ai-smart-tutor">Repo Projek</a>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v6c0 3.5-2.9 6.4-7 8-4.1-1.6-7-4.5-7-8V7l7-4z" fill="#fff" fill-opacity=".95"/><circle cx="12" cy="11" r="2.4" fill="#6d5cff"/></svg>
+        </span>
+        AI Smart Tutor
+      </a>
+      <div class="nav-links">
+        <a href="#ciri">Ciri</a>
+        <a href="#DWIBAHASA">DWIBAHASA</a>
+        <a href="#mula">Mula</a>
+      </div>
+      <a class="nav-cta" href="https://ai-smart-tutor.ai-smart-tutor-dryrun.workers.dev">Buka Aplikasi</a>
+    </nav>
   </div>
-  <div class="grid">
-    <div class="card"><h3>Dwibahasa BM + EN</h3><p>Setiap soalan, pilihan jawapan dan huraian dipaparkan dalam dua bahasa serentak.</p></div>
-    <div class="card"><h3>Latihan Adaptif</h3><p>Soalan dipilih ikut topik lemah murid dan kemajuan terkini.</p></div>
-    <div class="card"><h3>Cikgu AI + Suara</h3><p>AI Tutor menjawab soalan murid dengan bacaan suara.</p></div>
-    <div class="card"><h3>Laporan Ibu Bapa</h3><p>Pantau streak, lencana, mingguan dan prestasi setiap anak.</p></div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" style="padding-top:74px">
+      <div>
+        <span class="pill"><span class="dot"></span> PROTOTAIP AKTIF Â· DARJAH 5â€“6</span>
+        <h1>Cikgu AI yang <span class="grad">tahu jawab</span> dalam dua bahasa.</h1>
+        <p class="lead">AI Smart Tutor membantu murid Darjah 5â€“6 belajar Matematik, Sains, Bahasa Melayu, English, Bahasa Arab, IQ dan KBAT â€” setiap soalan, pilihan jawapan dan huraian dipaparkan serentak dalam BM dan English.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://ai-smart-tutor.ai-smart-tutor-dryrun.workers.dev">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Buka Aplikasi
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/miemobil/ai-smart-tutor">Lihat Kod (Private)</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>500+</b><span>Soalan DWIBAHASA</span></div>
+          <div class="stat"><b>7</b><span>Subjek teras</span></div>
+          <div class="stat"><b>2</b><span>Bahasa serentak</span></div>
+          <div class="stat"><b>24/7</b><span>Cikgu AI</span></div>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="orb-wrap" id="orbWrap">
+          <div class="halo"></div>
+          <div class="ring"><span class="ring-dot"></span></div>
+          <div class="ring r2"></div>
+          <div class="avatar">
+            <svg class="avatar-svg" viewBox="0 0 270 300" aria-label="Avatar Cikgu AI">
+              <defs>
+                <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="#2a3166"/><stop offset="1" stop-color="#141a3a"/>
+                </linearGradient>
+                <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#8b7cff"/><stop offset=".5" stop-color="#6d5cff"/><stop offset="1" stop-color="#00c9b4"/>
+                </linearGradient>
+                <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#ffffff" stop-opacity=".28"/><stop offset="1" stop-color="#ffffff" stop-opacity=".04"/>
+                </linearGradient>
+                <radialGradient id="eyeGlow"><stop stop-color="#8af7ea"/><stop offset="1" stop-color="#00b8a6"/></radialGradient>
+                <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+              </defs>
+
+              <g class="bob">
+                <!-- body -->
+                <path d="M58 286c0-46 34-72 77-72s77 26 77 72z" fill="url(#cap)" opacity=".92"/>
+                <path d="M104 214c0 18 14 26 31 26s31-8 31-26v-18h-62z" fill="#161c3f"/>
+                <path d="M108 222c6 8 15 12 27 12s21-4 27-12l8 62c-20 12-49 12-70 0z" fill="url(#glass)" opacity=".28"/>
+
+                <!-- head -->
+                <path d="M135 42c-44 0-74 30-74 74 0 48 29 82 74 82s74-34 74-82c0-44-30-74-74-74z" fill="url(#skin)"/>
+                <!-- hair/cap -->
+                <path d="M58 126c-2-52 30-92 77-92s79 40 77 92c-9-27-30-40-77-40s-68 13-77 40z" fill="url(#cap)"/>
+                <path d="M91 62c22-14 66-14 88 0-18-4-34-6-44-6s-26 2-44 6z" fill="#fff" opacity=".20"/>
+                <!-- visor -->
+                <rect x="70" y="102" width="130" height="58" rx="29" fill="rgba(7,11,24,.55)" stroke="rgba(138,247,234,.35)" stroke-width="1.5"/>
+                <rect x="78" y="110" width="46" height="14" rx="7" fill="#fff" opacity=".10"/>
+                <!-- eyes -->
+                <g class="eye"><ellipse cx="108" cy="131" rx="12" ry="15" fill="url(#eyeGlow)"/><circle cx="112" cy="126" r="4" fill="#fff" opacity=".85"/></g>
+                <g class="eye e2"><ellipse cx="162" cy="131" rx="12" ry="15" fill="url(#eyeGlow)"/><circle cx="166" cy="126" r="4" fill="#fff" opacity=".85"/></g>
+                <!-- smile -->
+                <path class="mouth" d="M114 172c14 12 28 12 42 0" stroke="#8af7ea" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <!-- cheeks -->
+                <ellipse cx="90" cy="160" rx="11" ry="6" fill="#ff5c9d" opacity=".28"/>
+                <ellipse cx="180" cy="160" rx="11" ry="6" fill="#ff5c9d" opacity=".28"/>
+                <!-- earpieces -->
+                <rect x="44" y="112" width="16" height="40" rx="8" fill="url(#cap)"/>
+                <rect x="210" y="112" width="16" height="40" rx="8" fill="url(#cap)"/>
+                <circle cx="44" cy="132" r="5" fill="#00e0c6"/>
+                <circle cx="226" cy="132" r="5" fill="#00e0c6"/>
+                <!-- headset boom -->
+                <path d="M44 152c0 22 12 30 30 32" stroke="#00e0c6" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+                <circle cx="76" cy="184" r="6" fill="#00e0c6"/>
+              </g>
+            </svg>
+          </div>
+          <span class="spark" style="top:-6%;left:6%"></span>
+          <span class="spark s2" style="top:38%;right:-18%"></span>
+          <span class="spark s3" style="bottom:4%;left:-14%"></span>
+
+          <div class="chip chip-1">
+            <span class="ic" style="background:rgba(109,92,255,.22)">âœ¦</span>
+            <span>Soalan DWIBAHASA<small>BM + English serentak</small></span>
+          </div>
+          <div class="chip chip-2">
+            <span class="ic" style="background:rgba(0,224,198,.18)">ðŸ”Š</span>
+            <span>Suara Cikgu AI<small>Baca jawapan kuat</small></span>
+          </div>
+          <div class="chip chip-3">
+            <span class="ic" style="background:rgba(255,194,77,.18)">âœ“</span>
+            <span>Semak &amp; huraian<small>Terus tunjuk jalan kerja</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span><i></i>Matematik</span><span><i></i>Sains</span><span><i></i>Bahasa Melayu</span><span><i></i>English</span><span><i></i>Bahasa Arab</span><span><i></i>IQ</span><span><i></i>KBAT</span>
+      <span><i></i>Matematik</span><span><i></i>Sains</span><span><i></i>Bahasa Melayu</span><span><i></i>English</span><span><i></i>Bahasa Arab</span><span><i></i>IQ</span><span><i></i>KBAT</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="ciri">
+      <div class="sec-head reveal">
+        <span class="pill"><span class="dot"></span> CIRI</span>
+        <h2>Belajar ikut rentak murid, bukan ikut buku.</h2>
+        <p>Semua yang murid perlukan dalam satu tempat â€” latihan, peperiksaan, Cikgu AI dan laporan untuk ibu bapa.</p>
+      </div>
+      <div class="bento">
+        <div class="card span-4 reveal">
+          <div class="ico" style="background:linear-gradient(135deg,rgba(109,92,255,.35),rgba(0,224,198,.18))">ðŸ§ </div>
+          <h3>Cikgu AI dengan suara</h3>
+          <p>Tanya apa sahaja â€” Cikgu AI menerangkan langkah demi langkah dalam BM atau English, kemudian membacakan jawapan dengan suara. Ada had percuma harian dan sokongan kunci AI sendiri.</p>
+        </div>
+        <div class="card span-2 reveal">
+          <div class="ico" style="background:linear-gradient(135deg,rgba(0,224,198,.28),rgba(109,92,255,.18))">ðŸŽ¯</div>
+          <h3>Latihan adaptif</h3>
+          <p>Soalan dipilih ikut topik lemah dan sejarah jawapan murid.</p>
+        </div>
+        <div class="card span-2 reveal">
+          <div class="ico" style="background:linear-gradient(135deg,rgba(255,194,77,.28),rgba(255,92,157,.18))">ðŸ”¥</div>
+          <h3>Streak &amp; lencana</h3>
+          <p>8 lencana, streak harian dan graf mingguan untuk kekalkan momentum.</p>
+        </div>
+        <div class="card span-2 reveal">
+          <div class="ico" style="background:linear-gradient(135deg,rgba(255,92,157,.28),rgba(109,92,255,.18))">ðŸ‘¨â€ðŸ‘©â€ðŸ‘§</div>
+          <h3>Ruang ibu bapa</h3>
+          <p>Cipta akaun anak, pantau kemajuan, urus kunci AI dan reset kata laluan.</p>
+        </div>
+        <div class="card span-2 reveal">
+          <div class="ico" style="background:linear-gradient(135deg,rgba(109,92,255,.28),rgba(255,194,77,.18))">â±ï¸</div>
+          <h3>Set peperiksaan</h3>
+          <p>40 soalan bermasa dalam suasana peperiksaan sebenar.</p>
+        </div>
+        <div class="card span-3 reveal">
+          <div class="ico" style="background:linear-gradient(135deg,rgba(0,224,198,.28),rgba(255,92,157,.18))">ðŸ“´</div>
+          <h3>PWA offline-safe</h3>
+          <p>Boleh dipasang sebagai aplikasi dan kekal berfungsi bila talian perlahan.</p>
+        </div>
+        <div class="card span-3 reveal">
+          <div class="ico" style="background:linear-gradient(135deg,rgba(138,247,234,.28),rgba(109,92,255,.18))">ðŸ›¡ï¸</div>
+          <h3>Keselamatan terjaga</h3>
+          <p>Data murid di Supabase dengan RLS; kunci AI disulitkan AES-256-GCM.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="DWIBAHASA">
+      <div class="sec-head reveal">
+        <span class="pill"><span class="dot"></span> DWIBAHASA</span>
+        <h2>Satu soalan. Dua bahasa. Serentak.</h2>
+        <p>Tak perlu tukar bahasa untuk faham istilah. Setiap soalan, pilihan dan huraian datang dengan padanan English.</p>
+      </div>
+      <div class="demo reveal">
+        <div class="q-pane">
+          <div class="q-label"><b></b>BAHASA MALAYSIA</div>
+          <div class="q-text">Harga sebuah buku ialah RM40. Jika diskaun 15%, berapakah harga selepas diskaun?</div>
+          <div class="opt">A. RM30</div>
+          <div class="opt ok">B. RM34</div>
+          <div class="opt">C. RM36</div>
+          <div class="opt">D. RM38</div>
+        </div>
+        <div class="q-pane en">
+          <div class="q-label"><b></b>ENGLISH</div>
+          <div class="q-text">The price of a book is RM40. If there is a 15% discount, what is the price after discount?</div>
+          <div class="opt">A. RM30</div>
+          <div class="opt ok">B. RM34</div>
+          <div class="opt">C. RM36</div>
+          <div class="opt">D. RM38</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mula">
+      <div class="sec-head reveal">
+        <span class="pill"><span class="dot"></span> MULA</span>
+        <h2>Tiga langkah, terus belajar.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <h3>Ibu bapa daftar</h3>
+          <p>Buka aplikasi dan cipta akaun ibu bapa. Murid tidak boleh mendaftar sendiri â€” akaun anak dicipta dari ruang ibu bapa.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Murid log masuk</h3>
+          <p>Murid masuk dengan e-mel dan kata laluan yang dipaparkan di dashboard ibu bapa.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Belajar &amp; pantau</h3>
+          <p>Murid buat latihan atau tanya Cikgu AI; ibu bapa pantau streak, lencana dan prestasi mingguan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="band reveal">
+        <span class="pill" style="margin-bottom:16px"><span class="dot"></span> PERCUMA UNTUK UJIAN TERHAD</span>
+        <h2>Sedia untuk belajar dengan Cikgu AI?</h2>
+        <p>Buka aplikasi sekarang â€” tiada pemasangan, terus guna di telefon atau komputer.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://ai-smart-tutor.ai-smart-tutor-dryrun.workers.dev">Buka AI Smart Tutor</a>
+          <a class="btn btn-ghost" href="https://github.com/miemobil/ai-smart-tutor">Repo Projek</a>
+        </div>
+      </div>
+    </section>
   </div>
 </main>
-<footer>© 2026 AI Smart Tutor · Dibangunkan oleh MOHD HELMI MOHAMAD. Hak cipta terpelihara.</footer>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;width:100%">
+    <span>Â© 2026 AI Smart Tutor Â· Dibangunkan oleh MOHD HELMI MOHAMAD. Hak cipta terpelihara.</span>
+    <span>Prototaip Pembelajaran Darjah 5â€“6</span>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var wrap = document.getElementById('orbWrap');
+    var stage = document.getElementById('stage');
+    if (wrap && stage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      stage.addEventListener('mousemove', function(e){
+        var r = stage.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5;
+        var y = (e.clientY - r.top) / r.height - .5;
+        wrap.style.transform = 'rotateY(' + (x * 14) + 'deg) rotateX(' + (-y * 12) + 'deg)';
+      });
+      stage.addEventListener('mouseleave', function(){ wrap.style.transform = ''; });
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  })();
+</script>
 </body>
 </html>
