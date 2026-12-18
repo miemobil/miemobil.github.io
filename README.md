@@ -1,8 +1,8 @@
-﻿<div align="center">
+<div align="center">
   <img src="./assets/mikemie-cyberpunk-hero.svg" alt="M.Helmi - AI, Python and Automation Developer" width="100%" />
   <br />
   <a href="https://github.com/miemobil">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&pause=1400&color=E879F9&center=true&vCenter=true&width=720&lines=AI+SYSTEMS+%2F+PYTHON+%2F+AUTOMATION;BUILDING+INTELLIGENCE+BEYOND+LIMITS;MAIN+PROJECT%3A+UNDERHOOD" alt="miemobil - AI systems, Python, automation" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&pause=1400&color=E879F9&center=true&vCenter=true&width=720&lines=AI+SYSTEMS+%2F+PYTHON+%2F+AUTOMATION;BUILDING+INTELLIGENCE+BEYOND+LIMITS;LANDING+PAGE%3A+MIEMOBIL.GITHUB.IO" alt="miemobil - AI systems, Python, automation" />
   </a>
 </div>
 
@@ -14,9 +14,10 @@ Independent developer Expert Advisor MT5 Trading Platform focused on **AI | Pyth
 
 | | |
 | :-- | :-- |
-| **Identity** | MIKEMIE |
+| **Identity** | M.Helmi |
 | **Focus** | AI systems, Python, Automation |
-| **Main project** | [UNDERHOOD](https://github.com/miemobil/miemobil) |
+| **Landing page** | [miemobil.github.io](https://miemobil.github.io) |
+| **Repository** | [miemobil.github.io](https://github.com/miemobil/miemobil.github.io) |
 | **GitHub** | [@miemobil](https://github.com/miemobil) |
 | **Operating principle** | Build beyond limits — measure, refine, repeat |
 
@@ -34,7 +35,7 @@ Independent developer Expert Advisor MT5 Trading Platform focused on **AI | Pyth
 
 <div align="center">
   <a href="https://github.com/miemobil/miemobil">
-    <img src="https://img.shields.io/badge/MAIN%20PROJECT-UNDERHOOD-160629?style=for-the-badge&labelColor=07030d&color=e879f9" alt="Main project: UNDERHOOD" />
+    <img src="https://img.shields.io/badge/MAIN%20PROJECT-miemobil.github.io-160629?style=for-the-badge&labelColor=07030d&color=e879f9" alt="Main project: miemobil.github.io" />
   </a>
   <br /><br />
   <sub>The primary repository I am building. Open it for the source, documentation and current state.</sub>
@@ -45,10 +46,10 @@ Independent developer Expert Advisor MT5 Trading Platform focused on **AI | Pyth
 <table align="center">
   <tr>
     <td align="center" width="100%">
-      <h3><a href="https://github.com/miemobil/miemobil">UNDERHOOD</a></h3>
-      <p>This repository — MIKEMIE profile README and assets.</p>
+      <h3><a href="https://miemobil.github.io">miemobil.github.io</a></h3>
+      <p>M.Helmi cyberpunk landing page — hosted on GitHub Pages.</p>
       <a href="https://github.com/miemobil/miemobil">
-        <img src="https://img.shields.io/badge/VIEW%20REPOSITORY-7c3aed?style=for-the-badge&logo=github&logoColor=white" alt="View UNDERHOOD repository" />
+        <img src="https://img.shields.io/badge/VIEW%20REPOSITORY-7c3aed?style=for-the-badge&logo=github&logoColor=white" alt="View miemobil.github.io repository" />
       </a>
     </td>
   </tr>
@@ -59,19 +60,19 @@ Independent developer Expert Advisor MT5 Trading Platform focused on **AI | Pyth
 <h2 align="left"><samp>// 03 — GITHUB ACTIVITY</samp></h2>
 
 <div align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=miemobil&show_icons=true&count_private=false&include_all_commits=false&hide_rank=true&bg_color=07030d&title_color=e879f9&text_color=f5d0fe&icon_color=a855f7&border_color=7c3aed&border_radius=14" alt="MIKEMIE GitHub statistics" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=miemobil&layout=compact&langs_count=6&bg_color=07030d&title_color=e879f9&text_color=f5d0fe&border_color=7c3aed&border_radius=14" alt="MIKEMIE most used languages" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=miemobil&show_icons=true&count_private=false&include_all_commits=false&hide_rank=true&bg_color=07030d&title_color=e879f9&text_color=f5d0fe&icon_color=a855f7&border_color=7c3aed&border_radius=14" alt="M.Helmi GitHub statistics" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=miemobil&layout=compact&langs_count=6&bg_color=07030d&title_color=e879f9&text_color=f5d0fe&border_color=7c3aed&border_radius=14" alt="M.Helmi most used languages" />
 </div>
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com?user=miemobil&background=07030d&border=7c3aed&stroke=a855f7&ring=e879f9&fire=c084fc&currStreakNum=ffffff&currStreakLabel=e879f9&sideNums=f5d0fe&sideLabels=f5d0fe&dates=a78bfa&border_radius=14" alt="MIKEMIE contribution streak" />
+  <img src="https://streak-stats.demolab.com?user=miemobil&background=07030d&border=7c3aed&stroke=a855f7&ring=e879f9&fire=c084fc&currStreakNum=ffffff&currStreakLabel=e879f9&sideNums=f5d0fe&sideLabels=f5d0fe&dates=a78bfa&border_radius=14" alt="M.Helmi contribution streak" />
 </div>
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miemobil/miemobil/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/miemobil/miemobil/output/github-contribution-grid-snake.svg" />
-    <img src="https://raw.githubusercontent.com/miemobil/miemobil/output/github-contribution-grid-snake-dark.svg" alt="MIKEMIE contribution snake animation" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miemobil/miemobil.github.io/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/miemobil/miemobil.github.io/output/github-contribution-grid-snake.svg" />
+    <img src="https://raw.githubusercontent.com/miemobil/miemobil.github.io/output/github-contribution-grid-snake-dark.svg" alt="M.Helmi contribution snake animation" width="100%" />
   </picture>
 </div>
 
@@ -84,7 +85,7 @@ Independent developer Expert Advisor MT5 Trading Platform focused on **AI | Pyth
     <img src="https://img.shields.io/badge/GITHUB-miemobil-160629?style=for-the-badge&logo=github&logoColor=e879f9&labelColor=07030d" alt="GitHub profile: miemobil" />
   </a>
   <a href="https://github.com/miemobil/miemobil">
-    <img src="https://img.shields.io/badge/PROJECT-UNDERHOOD-160629?style=for-the-badge&labelColor=07030d&color=7c3aed" alt="Main project: UNDERHOOD" />
+    <img src="https://img.shields.io/badge/PROJECT-miemobil.github.io-160629?style=for-the-badge&labelColor=07030d&color=7c3aed" alt="Main project: miemobil.github.io" />
   </a>
 </div>
 
