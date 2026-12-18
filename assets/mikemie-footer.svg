@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="160" viewBox="0 0 1200 160" role="img" aria-labelledby="footerTitle footerDesc" preserveAspectRatio="xMidYMid meet">
+  <title id="footerTitle">MIKEMIE footer</title>
+  <desc id="footerDesc">A dark neon horizon with a purple grid floor and the text MIKEMIE, build beyond limits.</desc>
+  <defs>
+    <linearGradient id="footerBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07030d"/>
+      <stop offset="1" stop-color="#160629"/>
+    </linearGradient>
+    <linearGradient id="footerNeon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="0.5" stop-color="#e879f9"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <radialGradient id="footerGlow">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="footerSoft">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="footerFrame">
+      <rect x="0" y="0" width="1200" height="160" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#footerFrame)">
+    <rect width="1200" height="160" fill="url(#footerBg)"/>
+    <ellipse cx="600" cy="160" rx="520" ry="120" fill="url(#footerGlow)" filter="url(#footerSoft)">
+      <animate attributeName="opacity" values="0.65;1;0.65" dur="7s" repeatCount="indefinite"/>
+    </ellipse>
+    <g opacity="0.5">
+      <path d="M0 118H1200" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.2"/>
+      <path d="M0 132H1200M0 146H1200" stroke="#a855f7" stroke-opacity="0.25" stroke-width="1"/>
+      <path d="M240 118L80 160M420 118L360 160M600 118L600 160M780 118L840 160M960 118L1120 160" stroke="#a855f7" stroke-opacity="0.25" stroke-width="1"/>
+    </g>
+    <text x="600" y="62" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" letter-spacing="8" fill="#e879f9" filter="url(#footerSoft)">MIKEMIE</text>
+    <text x="600" y="88" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" letter-spacing="4" fill="#a78bfa">BUILD BEYOND LIMITS / EST. 2026</text>
+    <rect x="0" y="0" width="1200" height="160" rx="18" fill="none" stroke="#9333ea" stroke-opacity="0.6" stroke-width="1.6"/>
+  </g>
+</svg>
