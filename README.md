@@ -1,8 +1,8 @@
 ﻿<div align="center">
-  <img src="./assets/mikemie-cyberpunk-hero.svg" alt="MIKEMIE - AI, Python and automation developer" width="100%" />
+  <img src="./assets/mikemie-cyberpunk-hero.svg" alt="M.Helmi - AI, Python and Automation Developer" width="100%" />
   <br />
   <a href="https://github.com/miemobil">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&pause=1400&color=E879F9&center=true&vCenter=true&width=720&lines=AI+SYSTEMS+%2F+PYTHON+%2F+AUTOMATION;BUILDING+INTELLIGENCE+BEYOND+LIMITS;MAIN+PROJECT%3A+UNDERHOOD" alt="MIKEMIE - AI systems, Python, automation" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&pause=1400&color=E879F9&center=true&vCenter=true&width=720&lines=AI+SYSTEMS+%2F+PYTHON+%2F+AUTOMATION;BUILDING+INTELLIGENCE+BEYOND+LIMITS;MAIN+PROJECT%3A+UNDERHOOD" alt="miemobil - AI systems, Python, automation" />
   </a>
 </div>
 
@@ -10,19 +10,19 @@
 
 <h2 align="left"><samp>// 01 — ABOUT</samp></h2>
 
-Independent developer focused on **AI-assisted tooling, Python engineering and automation**. I build practical systems, keep the stack lean, and ship working software instead of demos.
+Independent developer Expert Advisor MT5 Trading Platform focused on **AI | Python Engineering and Automation**. I build practical systems, keep the stack lean, and ship working EA's instead of demos.
 
 | | |
 | :-- | :-- |
 | **Identity** | MIKEMIE |
-| **Focus** | AI systems, Python, automation |
+| **Focus** | AI systems, Python, Automation |
 | **Main project** | [UNDERHOOD](https://github.com/miemobil/miemobil) |
 | **GitHub** | [@miemobil](https://github.com/miemobil) |
 | **Operating principle** | Build beyond limits — measure, refine, repeat |
 
 <div align="center">
   <img src="https://img.shields.io/badge/PYTHON-07030d?style=for-the-badge&logo=python&logoColor=e879f9&labelColor=160629" alt="Python" />
-  <img src="https://img.shields.io/badge/ARTIFICIAL%20INTELLIGENCE-07030d?style=for-the-badge&labelColor=160629&color=7c3aed" alt="Artificial intelligence" />
+  <img src="https://img.shields.io/badge/ARTIFICIAL%20INTELLIGENCE-07030d?style=for-the-badge&labelColor=160629&color=7c3aed" alt="Artificial Intelligence" />
   <img src="https://img.shields.io/badge/AUTOMATION-07030d?style=for-the-badge&labelColor=160629&color=e879f9" alt="Automation" />
   <img src="https://img.shields.io/badge/GIT-07030d?style=for-the-badge&logo=git&logoColor=f5d0fe&labelColor=160629" alt="Git" />
   <img src="https://img.shields.io/badge/GITHUB-07030d?style=for-the-badge&logo=github&logoColor=f5d0fe&labelColor=160629" alt="GitHub" />
@@ -91,7 +91,7 @@ Independent developer focused on **AI-assisted tooling, Python engineering and a
 <br />
 
 <div align="center">
-  <img src="./assets/mikemie-footer.svg" alt="MIKEMIE - build beyond limits" width="100%" />
+  <img src="./assets/mikemie-footer.svg" alt="M.Helmi - build beyond limits" width="100%" />
 </div>
 
 <div align="center">
